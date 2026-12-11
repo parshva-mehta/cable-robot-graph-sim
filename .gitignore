@@ -1,5 +1,9 @@
 # IDEs / editors
 .idea/
+.vscode/
+
+# Per-user Claude Code settings (shared settings live in .claude/settings.json)
+.claude/settings.local.json
 
 # Media
 *.mp4
