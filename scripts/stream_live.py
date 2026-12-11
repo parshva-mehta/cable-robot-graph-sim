@@ -265,14 +265,14 @@ def main():
                                                 args.yaw, args.freq)
                 u = [0.0] * n_cables
             ekf.step(z_t=z, u_t=u, have_measurement=True)
+            # The filter's mean, 13 per rod [pos quat(wxyz) linvel angvel].
+            st = np.asarray(ekf.x_quat_np, dtype=np.float64).reshape(-1)
             if tf_topic is not None:
                 import roslibpy
-                st = ekf.state_torch.detach().cpu().numpy().reshape(-1)
                 tf_topic.publish(roslibpy.Message(
                     _build_tf_message(st, rod_names, DEFAULT_POSITION_SCALE)))
             if path_topics:
                 import roslibpy
-                st = ekf.state_torch.detach().cpu().numpy().reshape(-1)
                 stamp = ros_time_from_seconds(time.time())
                 for name, (pos, quat, _lv, _av) in zip(rod_names,
                                                        split_rod_states(st)):
