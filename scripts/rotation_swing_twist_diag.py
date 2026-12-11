@@ -40,17 +40,11 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from simulators.tensegrity_gnn_simulator import load_simulator
-from utilities import torch_quaternion
+from utilities import paths, torch_quaternion
 from utilities.misc_utils import DEFAULT_DTYPE
 
-DATA_ROOT = Path(
-    "/Users/parshvamehta/PRACSYS/cablegraphrobot/tensegrity/"
-    "data_sets/3bar_new_platform_high_friction/dataset_0"
-)
-MODEL_PATH = (
-    "/Users/parshvamehta/PRACSYS/cablegraphrobot/tensegrity/"
-    "models/best_rollout_model.pt"
-)
+DATA_ROOT = paths.SIM_DATASET
+MODEL_PATH = str(paths.DEFAULT_MODEL)
 
 
 def unit(v, axis=-1, eps=1e-12):

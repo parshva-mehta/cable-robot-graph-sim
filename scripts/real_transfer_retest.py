@@ -30,13 +30,11 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from simulators.tensegrity_gnn_simulator import load_simulator
+from utilities import paths
 from utilities.misc_utils import DEFAULT_DTYPE
 from scripts.rotation_swing_twist_diag import MODEL_PATH, quat_to_rot_z, unit
 
-REAL_ROOT = Path(
-    "/Users/parshvamehta/PRACSYS/cablegraphrobot/tensegrity/"
-    "data_sets/new_platform_processed/dataset_0"
-)
+REAL_ROOT = paths.REAL_DATASET
 DT_SIM = 0.01
 
 

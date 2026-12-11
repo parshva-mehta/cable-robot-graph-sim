@@ -12,30 +12,13 @@ import tqdm
 import numpy as np
 
 from simulators.tensegrity_gnn_simulator import TensegrityGNNSimulator, load_simulator
-from utilities import torch_quaternion
+from utilities import paths, torch_quaternion
 from utilities.misc_utils import DEFAULT_DTYPE
 
-_MAC_ROOT = (
-    "/Users/parshvamehta/Library/Mobile Documents/com~apple~CloudDocs/PRACSYS/"
-    "cablegraphrobot/tensegrity"
-)
-mac_path = {
-    "data_dir": (
-        f"{_MAC_ROOT}/data_sets/3bar_new_platform_high_friction/dataset_0/traj_6"
-    ),
-    "model_path": f"{_MAC_ROOT}/models/best_rollout_model.pt",
+_default_eval_paths = {
+    "data_dir": str(paths.DEFAULT_TRAJ),
+    "model_path": str(paths.DEFAULT_MODEL),
 }
-windows_path = {
-    "data_dir": (
-        r"C:\Users\parshva-mehta\OneDrive\Documents\Projects\PRACSYS\Tensegrity"
-        r"\tensegrity\data_sets\3bar_new_platform_high_friction\dataset_0\traj_6"
-    ),
-    "model_path": (
-        r"C:\Users\parshva-mehta\OneDrive\Documents\Projects\PRACSYS\Tensegrity"
-        r"\tensegrity\models\best_n_step_rollout_model.pt"
-    ),
-}
-_default_eval_paths = windows_path if os.name == "nt" else mac_path
 
 
 def rollout_by_ctrls(simulator,

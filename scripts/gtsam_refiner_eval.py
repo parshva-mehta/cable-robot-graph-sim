@@ -27,7 +27,7 @@ import torch
 
 from simulators.tensegrity_gnn_simulator import load_simulator
 from utilities.misc_utils import DEFAULT_DTYPE
-from utilities import torch_quaternion
+from utilities import paths, torch_quaternion
 from linearization_exp import (
     EXP_BLOCK_SIZE,
     quat_state_to_exp_state,
@@ -48,13 +48,8 @@ from ekf import (
 )
 from eval import evaluate, evaluate_from_frames
 
-_DEFAULT_MODEL = (
-    "/Users/parshvamehta/PRACSYS/cablegraphrobot/tensegrity/models/best_rollout_model.pt"
-)
-_DEFAULT_DATASET_ROOT = (
-    "/Users/parshvamehta/PRACSYS/cablegraphrobot/tensegrity/data_sets/"
-    "3bar_new_platform_high_friction/dataset_0"
-)
+_DEFAULT_MODEL = str(paths.DEFAULT_MODEL)
+_DEFAULT_DATASET_ROOT = str(paths.SIM_DATASET)
 
 
 # ---------------------------------------------------------------------------
