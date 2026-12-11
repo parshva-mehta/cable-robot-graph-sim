@@ -175,10 +175,9 @@ filter advance `n > 1` steps between measurements would require all of:
   Multi-step *prediction accuracy* of the learned model is best validated with
   `diag_exp_vs_quat.py` (`pred_diff`, `θ_max/π`) on a real checkpoint. **[unrun]**
 
-### Aside: a latent crash in the MPPI compile path
+### Aside: a latent crash in the MPPI compile path — **FIXED**
 
 `tensegrity_mppi_planner.py:91` calls `self.sim.run_compile()`, but the simulator
 defines the method as `torch_compile()` (`tensegrity_gnn_simulator.py:81`) — there
 is no `run_compile`. Any `TensegrityMPPIPlanner(..., torch_compile=True)` raises
-`AttributeError` immediately. Out of scope for these tasks, but worth fixing
-(rename the call to `torch_compile()`).
+`AttributeError` immediately. Fixed by renaming the call to `torch_compile()`.

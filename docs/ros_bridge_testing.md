@@ -60,15 +60,16 @@ This drives the **real** roslibpy client against a stub websocket server and
 asserts the `advertise` and `publish` frames on the wire, catching roslibpy API
 drift without needing ROS.
 
-The whole suite together (Levels 1, 2, 4, 5 as pytest):
+The whole suite together (Levels 1, 2, 4, 5 as pytest, plus the EKF helper
+unit tests and the `stream_live` end-to-end test; the 2 skips need a trained
+model and dataset):
 
 ```bash
 python3 -m pytest tests/ -q
 ```
 
 ```
-........................................................                 [100%]
-56 passed in 1.78s
+110 passed, 2 skipped in 9.60s
 ```
 
 ## Level 3 — Real ROS topics
@@ -230,8 +231,8 @@ pytest in `tests/test_ekf_publisher_hooks.py`:
 
 ```
 python3 -m pytest tests/test_ekf_publisher_hooks.py -q
-.....                                                                    [100%]
-5 passed in 1.34s
+..........                                                               [100%]
+10 passed in 1.72s
 ```
 
 ## Level 5 — Cross-check: file and live paths agree in meters
@@ -340,4 +341,4 @@ first publish. Run a publisher and re-check while it runs.
 
 **Rods look ~10% too small** — the live path is on `0.1` instead of `0.325/2.95`,
 or the file is being replayed with the wrong `data_scale_factor`. See the units
-note in `instructions.md`.
+note in [`ros_bridge_setup.md`](ros_bridge_setup.md).

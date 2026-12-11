@@ -13,7 +13,7 @@ an end-to-end wire check, not an in-process assertion. Writes a proof report to
 --out (default covariance_proof.txt) and exits non-zero if the check fails.
 
 Prereq: a rosbridge websocket at $ROSBRIDGE_URL (default ws://localhost:9090),
-e.g. the container started by run_all.sh / TESTING.md Level 3a.
+e.g. the container started by run_all.sh / docs/ros_bridge_testing.md Level 3a.
 
     ROSBRIDGE_URL=ws://localhost:9090 python3 scripts/prove_covariance.py
 """

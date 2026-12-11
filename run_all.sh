@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# End-to-end runner for the EKF -> ROS pipeline described in instructions.md
-# and TESTING.md:
+# End-to-end runner for the EKF -> ROS pipeline described in
+# docs/ros_bridge_setup.md and docs/ros_bridge_testing.md:
 #   1. Run the test suite (Levels 1/2/4/5 — no Docker required).
 #   2. Open the message pipeline: start a ROS Noetic container running
 #      rosbridge_websocket on :9090 (stock image by default; pass --catkin
@@ -37,7 +37,7 @@
 # --rate <hz> (with --stream, default 15), --keep, --catkin, --file-only,
 # --model, --data-dir.
 #
-# Env vars (see instructions.md "Configuration"):
+# Env vars (see docs/ros_bridge_setup.md "Configuration"):
 #   ROSBRIDGE_URL    default ws://localhost:9090
 #   CATKIN_WS        path to the catkin_ws checkout (only with --catkin)
 #   DOCKER_PLATFORM  image platform for the stock rosbridge container

@@ -1,5 +1,10 @@
 # Design: Streaming EKF State to ROS Noetic (Docker) via roslibpy
 
+> Written before the GTSAM merge (`c3e0f44`), when the hook points lived in
+> `ekf.py`. They now live in `ekf_gtsam.py` with the same API, and the matrix
+> channels carry the filter's own 36×36 exp-map `P_exp` / `F_exp`. The design
+> below is otherwise current.
+
 ## Context
 
 `ekf.py` produces, at every timestep, a state estimate for each rod: 13 values
@@ -252,7 +257,7 @@ the EKF state layout.
 
 ## Verification performed
 
-See `TESTING.md` for the exact commands and real outputs. Summary:
+See [`ros_bridge_testing.md`](ros_bridge_testing.md) for the exact commands and real outputs. Summary:
 
 1. **Unit (pytest, mock roslibpy)** — quaternion reorder, world→body rotation,
    position/velocity scaling (position & linvel scale; angvel & orientation do
@@ -279,4 +284,4 @@ See `TESTING.md` for the exact commands and real outputs. Summary:
   so Levels 4/5 use a stub simulator. The hook plumbing, EKF math, and units are
   all exercised; the learned dynamics are not. With a real model, run
   `scripts/e2e_check.py --model <path> --data-dir <dir>`.
-- **RViz/Foxglove visuals** — not automatable; eyeball per `instructions.md`.
+- **RViz/Foxglove visuals** — not automatable; eyeball per [`ros_bridge_setup.md`](ros_bridge_setup.md).

@@ -12,7 +12,7 @@
 # LibTorch, so `--build` takes a long time. For the LIVE EKF -> Odometry path
 # you do NOT need that image at all -- `nav_msgs/Odometry` is a stock ROS
 # message. A plain `ros:noetic-ros-base` with `ros-noetic-rosbridge-server`
-# apt-installed is enough (see TESTING.md, Level 3, and this repo's verified
+# apt-installed is enough (see docs/ros_bridge_testing.md, Level 3, and this repo's verified
 # run). Use this compose file only when you also want the catkin workspace's
 # TensegrityBars visualization / foxglove bridge.
 #

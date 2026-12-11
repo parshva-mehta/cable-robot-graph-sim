@@ -2,8 +2,9 @@
 
 How to set up and run the live websocket link between this repo's EKF and a ROS
 Noetic container. Design rationale (and everything that was verified) lives in
-[`docs/ekf_ros_integration_design.md`](docs/ekf_ros_integration_design.md);
-step-by-step verification with real outputs is in [`TESTING.md`](TESTING.md).
+[`ekf_ros_integration_design.md`](ekf_ros_integration_design.md);
+step-by-step verification with real outputs is in
+[`ros_bridge_testing.md`](ros_bridge_testing.md).
 
 ## How it works
 
@@ -13,7 +14,7 @@ step-by-step verification with real outputs is in [`TESTING.md`](TESTING.md).
 │ python 3.10, torch, gtsam       │  roslibpy publishes │  roscore                      │
 │ NO ROS installed                │  JSON over ws       │  rosbridge_websocket  :9090   │
 │                                 │                     │  (foxglove_bridge     :8765)  │
-│ ekf.py ──► sim_data_publisher   │                     │  ► /tensegrity/<rod>/odom     │
+│ ekf_gtsam ──► sim_data_publisher│                     │  ► /tensegrity/<rod>/odom     │
 └─────────────────────────────────┘                     └──────────────────────────────┘
 ```
 
@@ -115,7 +116,9 @@ docker exec rosbridge bash -lc 'source /opt/ros/noetic/setup.bash; rostopic hz  
 
 ## 4. Run the EKF with the publisher attached
 
-This repo has **two** hook points; both take an optional `publisher=`.
+The live filter is the GTSAM-MEKF in `ekf_gtsam.py`, which has **two** hook
+points; both take an optional `publisher=`. (`ekf.py` holds the shared helpers
+and has no publisher hook.)
 
 ### Batch: `run_ekf_rollout`
 
@@ -124,7 +127,7 @@ import json
 from pathlib import Path
 import torch
 
-from ekf import run_ekf_rollout
+from ekf_gtsam import run_ekf_rollout
 from simulators.tensegrity_gnn_simulator import load_simulator
 from sim_data_publisher import RodStatePublisher, rod_names_from_simulator
 
@@ -144,7 +147,7 @@ print(f"published {len(frames)} frames")
 ### Streaming: `OnlineEKF` (the better fit for a live loop)
 
 ```python
-from ekf import OnlineEKF
+from ekf_gtsam import OnlineEKF
 from sim_data_publisher import RodStatePublisher, rod_names_from_simulator
 
 with RodStatePublisher(rod_names=rod_names_from_simulator(simulator)) as pub:
