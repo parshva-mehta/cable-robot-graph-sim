@@ -88,7 +88,7 @@ class TensegrityMPPIPlanner(torch.nn.Module):
         self.sim.reset()
 
         if torch_compile:
-            self.sim.run_compile()
+            self.sim.torch_compile()
 
         self.sim.to(device)
         self.dt = self.sim.data_processor.dt.item()
